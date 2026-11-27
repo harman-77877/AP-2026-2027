@@ -43,6 +43,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ISecurityRules.cs" />
     <Compile Include="Logger.cs" />
     <Compile Include="Loggers.cs" />
     <Compile Include="LoginAttempts.cs" />
