@@ -32,7 +32,7 @@ namespace AP_2026_27
                 }
             }
         }
-        public static void SortByData(List<LoginAttempts> attempts) // This method will sort the login attempts by date and time.
+        public static void SortByDate(List<LoginAttempts> attempts) // This method will sort the login attempts by date and time.
         {
             if (attempts == null)
             {

@@ -54,6 +54,7 @@
     <Compile Include="SearchManager.cs" />
     <Compile Include="SecurityAlerts.cs" />
     <Compile Include="SortManager.cs" />
+    <Compile Include="SuccessAfterFailuresRule.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
