@@ -50,6 +50,7 @@
     <Compile Include="LoginAttempts.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RepeatedFailuresRules.cs" />
     <Compile Include="SearchManager.cs" />
     <Compile Include="SecurityAlerts.cs" />
     <Compile Include="SortManager.cs" />
