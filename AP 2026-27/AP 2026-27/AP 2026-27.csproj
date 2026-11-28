@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Analyzer.cs" />
+    <Compile Include="HighVolumeIpRule.cs" />
     <Compile Include="ISecurityRules.cs" />
     <Compile Include="Logger.cs" />
     <Compile Include="Loggers.cs" />
