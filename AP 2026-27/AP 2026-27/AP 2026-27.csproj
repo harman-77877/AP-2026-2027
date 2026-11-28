@@ -54,6 +54,7 @@
     <Compile Include="RepeatedFailuresRules.cs" />
     <Compile Include="SearchManager.cs" />
     <Compile Include="SecurityAlerts.cs" />
+    <Compile Include="SecurityAnalyzers.cs" />
     <Compile Include="SortManager.cs" />
     <Compile Include="SuccessAfterFailuresRule.cs" />
   </ItemGroup>
