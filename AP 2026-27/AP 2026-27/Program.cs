@@ -10,6 +10,8 @@ namespace AP_2026_27
     {
         static void Main(string[] args)
         {
+            LoginManager manager = new LoginManager();
+            manager.Run();
         }
     }
 }

@@ -29,7 +29,7 @@ namespace AP_2026_27
             }
         }
 
-        public string LogFileNmae // Other classes can read the log file.
+        public string LogFileName // Other classes can read the log file.
         {
             get { return logFile; }
         }
