@@ -126,13 +126,10 @@ namespace AP_2026_27
         private void LoadData()
         {
             WriteHeader("LOAD LOGIN DATA");
-            Console.WriteLine("Sample files:");
-            Console.WriteLine("  - login_data.json  (main data)");
-            Console.WriteLine("  - invalid_records_login_data.json(same bad records)");
-            Console.WriteLine("  - malformed_login_data.json  (broken JSON)");
+            Console.WriteLine("Data file : login_data.json");
             Console.WriteLine();
-
-            Console.Write("Enter a file name (press Entyer for " + DefaultFileName + "): ");
+           
+            Console.Write("Enter a file name (press Enter for " + DefaultFileName + "): ");
             string fileName = Console.ReadLine();
 
             // This code will be used to use default file if the user press ENTER.
