@@ -11,17 +11,17 @@ namespace AP_2026_27
 
         public static void SortByUsername(List<LoginAttempts> attempts)
         {
-            if (attempts == null) // This code checks if teh list is emoty
+            if (attempts == null) // This code checks if the list is empty
             {
-                return; // the method will stop straght away if there is nothing sort.
+                return; 
             }
 
             for (int i =0; i < attempts.Count - 1; i++) //The outer loop makes one full pass through the list each time it runs.
             {
-                for (int j = 0; j <attempts.Count - 1; i++) // The inner loop compares each pair of neighbours.
+                for (int j = 0; j <attempts.Count - i - 1; j++) // The inner loop compares each pair of neighbours.
                 {
-                    string first = attempts[j].Username.ToLower(); // This code gets the first username in lowercase.
-                    string second = attempts[j + 1].Username.ToLower(); // This code gets the next username in lowercase.
+                    string first = attempts[j].Username.ToLower(); // These code gets the first username and next username in lowercase.
+                    string second = attempts[j + 1].Username.ToLower(); 
 
                     if (first.CompareTo(second) > 0) // CompareTo gives a number above 0 to check if first comes after second username alphabet.
                     {
@@ -67,11 +67,11 @@ namespace AP_2026_27
                     int firstCount = failedCounts[username[j]]; // This code helps to get the number of failed attempts for the present user.
                     int secondCount = failedCounts[username[j + 1]]; // This code helps to get the number of failed attempts for the next user.
 
-                    if (firstCount < secondCount) // Checks if the next user have more failures.
+                    if (firstCount < secondCount) // Checks if the next user have more failures.Stores the first username temporarily, moves the second username to first position and puts the stored username into second position to complete swap.
                     {
-                        string temp = username[j]; // Stores the first username temporarily.
-                        username[j] = username[j + 1]; //  Moves the stored username to second position.  
-                        username[j + 1] = temp; // Stored username is put into the second position to complete swap.
+                        string temp = username[j];
+                        username[j] = username[j + 1];
+                        username[j + 1] = temp; 
                     }
                 }
             }
