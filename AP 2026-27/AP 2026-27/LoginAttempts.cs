@@ -36,7 +36,9 @@ namespace AP_2026_27
 
         public DateTime GetTime() // Method used to get the correct time when user do login attempt.
         {
-            return System.DateTime.Now;
+            System.DateTime time;
+            System.DateTime.TryParse(DateTime, out time);
+            return time;
         }
 
         //-------------------------------Is Successful Method------------------------------//
@@ -47,7 +49,7 @@ namespace AP_2026_27
             {
                 return false;
             }
-            return Result.Trim().ToLower() == "Success"; //This code helps to tell if the code succeds
+            return Result.Trim().ToLower() == "success"; //This code helps to tell if the code succeds
         }
         
         //-------------------------------ToString Method----------------------------------//

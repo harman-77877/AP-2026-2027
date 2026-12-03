@@ -11,7 +11,7 @@ namespace AP_2026_27
 {
     public class LoginManager // this class will connect the user(menu) to all the other classes.
     {
-        private const string DefaultFileName = "login_dats.json"; 
+        private const string DefaultFileName = "login_data.json"; 
 
         //ENCAPSULATION : used private fields, so only this class will change them.
         //These codes will use JSON files,runs security rules,have singleton (one shared logger),login data loaded from file,checaks alerts from last analysis.
@@ -497,7 +497,7 @@ namespace AP_2026_27
             return failed;
         }
 
-        private Dictionary<string, int> GetFailedCountsByUser() // This cdeo will build a dictionary that will link each username to the number of failed logins that user had.
+        private Dictionary<string, int> GetFailedCountsByUser() // This code will build a dictionary that will link each username to the number of failed logins that user had.
         {
             Dictionary<string, int> failedCounts = new Dictionary<string, int>(); 
 
