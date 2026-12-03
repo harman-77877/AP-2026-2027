@@ -10,7 +10,7 @@ namespace AP_2026_27
     {
 
         public SuccessAfterFailuresRule(int limit)
-            : base("Success After Failed Logins", //This cdeo sends rule's name to parent class
+            : base("Success After Failed Logins", //This code sends rule's name to parent class
             " a successful login straight after " + limit + " or more failed attempt for the same  user", // This gives rule's description
             limit) // Limit send to parent to store it.
         {
@@ -28,9 +28,9 @@ namespace AP_2026_27
 
             foreach (var userGroup in GroupByUsername(attempts)) //Goes through the logina user at a time.
             {
-                List<LoginAttempts> userAttempts = userGroup.Value; //Gets al the logins for user.
+                List<LoginAttempts> userAttempts = userGroup.Value; //Gets all the logins for user.
 
-                SortManager.SortByDate(userAttempts); // Helps to put user's login in time order whihc puts the oldest time at first for login.
+                SortManager.SortByDate(userAttempts); // Helps to put user's login in time order and puts the oldest time at first for login.
 
                 int failedInARow = 0; // Counts the number of fails happening after every login attempt.
                 
@@ -42,13 +42,13 @@ namespace AP_2026_27
                     }
                     else
                     {
-                        if (failedInARow >= Limit) //Identifies if there was enough number of fails before getting succeed .
+                        if (failedInARow >= Limit) //Identifies if there was enough number of fails before getting succeed. This tells whne login attemptshappened and which IP address it came from. It also tells number of faild before success and gives a warning .
                         {
-                            string reason = "Successful login at " + attempt.GetTime() + " from " + attempt.IpAddress + // Tells when login happened and whihc IP Address
-                            " came straight after " + failedInARow + " failed attempts ." + //tells number of fails came before success.
-                            "The account may have been compromised."; // Gives a warning that someone might have guessed the password
+                            string reason = "Successful login at " + attempt.GetTime() + " from " + attempt.IpAddress + 
+                            " came straight after " + failedInARow + " failed attempts ." + 
+                            "The account may have been compromised.";
 
-                            alerts.Add(new SecurityAlerts(GetName(), " User '" + userGroup.Key + "'", "Hight", reason)); // Adds the user to list after making high alerts.
+                            alerts.Add(new SecurityAlerts(GetName(), " User '" + userGroup.Key + "'", "High", reason)); // Adds the user to list after making high alerts.
                         }
 
                         failedInARow = 0; // Once succeed the count becomes 0
