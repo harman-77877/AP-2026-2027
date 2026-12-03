@@ -188,10 +188,10 @@ namespace LoginSecurityMonitor.Tests
         }
 
         [TestMethod]
-        public void SortUsersByFailures_PutsMotsFailuresFirst()
+        public void SortUsersByFailures_PutsMostFailuresFirst()
         {
             Dictionary<string, int> failedCounts = new Dictionary<string, int>();
-            failedCounts["car"] = 1;
+            failedCounts["carl"] = 1;
             failedCounts["bob"] = 3;
             failedCounts["amy"] = 0;
 
