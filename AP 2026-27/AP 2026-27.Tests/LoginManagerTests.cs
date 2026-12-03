@@ -110,10 +110,10 @@ namespace LoginSecurityMonitor.Tests
         public void LoadLoginAttempts_SomeInvalidRecords_KeepsValidAndSkipsInvalid()
         {
             string json =
-                 "[" +
-                "{\"Username\":\"alice\",\"Timestamp\":\"2026-11-10T08:00:00\",\"IpAddress\":\"192.168.1.10\",\"Result\":\"SUCCESS\"}," +
-                "{\"Username\":\"bob\",\"Timestamp\":\"2026-11-10T08:05:00\",\"IpAddress\":\"999.1.1.1\",\"Result\":\"FAILED\"}," +
-                "{\"Username\":\"carl\",\"Timestamp\":\"2026-11-10T08:10:00\",\"IpAddress\":\"10.0.0.1\"}" +
+                "[" +
+                "{\"Username\":\"alice\",\"DateTime\":\"2026-11-10T08:00:00\",\"IpAddress\":\"192.168.1.10\",\"Result\":\"SUCCESS\"}," +
+                "{\"Username\":\"bob\",\"DateTime\":\"2026-11-10T08:05:00\",\"IpAddress\":\"999.1.1.1\",\"Result\":\"FAILED\"}," +
+                "{\"Username\":\"carl\",\"DateTime\":\"2026-11-10T08:10:00\",\"IpAddress\":\"10.0.0.1\"}" +
                 "]";
 
             File.WriteAllText("test_mixed.json", json);

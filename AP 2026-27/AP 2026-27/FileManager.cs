@@ -44,7 +44,7 @@ namespace AP_2026_27
             {
                 string problem = CheckAttempt(records[i]);
 
-               if (problem == "") // gives empty answer which is fine.
+               if (problem == "") // gives empty answer.
                {
                    validAttempts.Add(records[i]);
                 }
