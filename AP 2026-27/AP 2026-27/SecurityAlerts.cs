@@ -6,14 +6,21 @@ using System.Threading.Tasks;
 
 namespace AP_2026_27
 {
-    public class SecurityAlerts // This class will store suspicious rule that it will found and reason as well.
+    /// <summary>
+    /// This class represents a security alert created when a rule finds a problem.
+    /// </summary>
+    /// <remarks>
+    /// It stores the rule name, the user or IP address (flagged), the severity level of aleert and the reason to flag it.
+    /// </remarks>
+    public class SecurityAlerts 
     {
-        public string RuleName { get; private set; } // which rule found it
-        public string Subject { get; private set; } // which subjcet refers to who and what ip address
-        public string Severity { get; private set; } //whihc severity level it is, low , medium or high
-        public string Reason { get; private set; } //Why it was flagged
+        public string RuleName { get; private set; } 
+        public string Subject { get; private set; } 
+        public string Severity { get; private set; } 
+        public string Reason { get; private set; } 
 
-        public SecurityAlerts(string ruleName, string subject, string severity,string reason) 
+
+        public SecurityAlerts(string ruleName, string subject, string severity,string reason) // A constructor to create a new security alert with the rule name, subject, severity and reason.
         
         {
             RuleName = ruleName;
@@ -22,7 +29,7 @@ namespace AP_2026_27
             Reason = reason;
         }
 
-        public override string ToString()
+        public override string ToString() // This code will show the alert in reading format.
         {
             return "[" + Severity + "]" + RuleName + " - " + Subject + ": " + Reason;
         }
