@@ -6,17 +6,24 @@ using System.Threading.Tasks;
 
 namespace AP_2026_27
 {
+    /// <summary>
+    ///  Stores the login attempt from the JSON file and saves username, date/time, IP address and result.
+    /// </summary>
+    /// <remarks>  
+    /// Stores the username, DateTime, IpAddress and result of the login attempt.
+    /// </remarks>
+
     public class LoginAttempts // Public login attempt class so other classes can access it.
     {
-        // Properties of the login attempt class to save the username, date and time, Ip address and result
-        public string Username { get; set; } // String username to store the username.
-        public string DateTime { get; set; } // String DateTime to store the date and time.
-        public string IpAddress { get; set; }// String IpAddress to store the IP address.
-        public string Result { get; set;} // String Result to store te result of the result.
+       
+        public string Username { get; set; } 
+        public string DateTime { get; set; } 
+        public string IpAddress { get; set; }
+        public string Result { get; set;} 
 
         //----------------------------------Constructor No 1-----------------------------------//
 
-        public LoginAttempts()
+        public LoginAttempts() // Empty constructor to get used by the JSON file when it reads the file .
         {
 
         }
@@ -34,6 +41,10 @@ namespace AP_2026_27
 
         //-------------------------------GetTime Method---------------------------------------//
 
+        /// <summary>
+        /// This turns the DateTime text into real DateTime format so data can be compared.
+        /// </summary>
+        
         public DateTime GetTime() // Method used to get the correct time when user do login attempt.
         {
             System.DateTime time;
@@ -42,6 +53,11 @@ namespace AP_2026_27
         }
 
         //-------------------------------Is Successful Method------------------------------//
+
+        /// <summary>
+        /// This method checks if this login attempt was successful.
+        /// </summary>
+        
         
         public bool IsSuccessful() // This method is used to see if the login attempt succed or not
         {
@@ -49,14 +65,18 @@ namespace AP_2026_27
             {
                 return false;
             }
-            return Result.Trim().ToLower() == "success"; //This code helps to tell if the code succeds
+            return Result.Trim().ToLower() == "success"; //This code helps to tell if the code succeeds
         }
         
         //-------------------------------ToString Method----------------------------------//
 
+        /// <summary>
+        /// This method shows the login attempt in text which includes data, surname , IP Address and results .
+        /// </summary>
+        
         public override string ToString()
         {
-            string resultText; //This code shows if the login attempt succeded or not.
+            string resultText; 
 
             if (IsSuccessful())
             {
