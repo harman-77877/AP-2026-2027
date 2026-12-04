@@ -6,46 +6,73 @@ using System.Threading.Tasks;
 
 namespace AP_2026_27
 {
-    public abstract class Analyzer : ISecurityRules // Abstract class that applies the ISecurityRules interface.
+    /// <summary>
+    ///  This is a parent class for all security rules classes. It follows the ISecurityRules interface.
+    ///  Each of the child classes will write  its own Evaluate method to chcek for suspicious activities.
+    /// </summary>
+    
+    public abstract class Analyzer : ISecurityRules 
     {
-        private string name; // Private rules name for only this class to make changes.
-        private string description; // Private rules description for only this class
+        //This code will give name of rule and description of what the rule checked.
+        private string name; 
+        private string description;
 
-        public int Limit { get; private set; } // Threshold that triggers the rule and anyone read it and only this class can set it.
+        public int Limit { get; private set; } 
 
+        /// <summary>
+        /// Sets up a rule with its name, description and limit.
+        /// It will throw an error if the limit is more than one.
+        /// </summary>
+        
         public Analyzer(string name, string description, int limit)
         {
 
-            if (limit < 1) // Check for invalid limit.
+            if (limit < 1) 
             {
-                throw new ArgumentException("Limit must be at least 1."); // Stops object creation and report the error.
+                throw new ArgumentException("Limit must be at least 1."); 
             }
-
-            this.name = name; //Store parameetr in the private field.
-            this.description = description; // Store description in private field.
-            Limit = limit; // Set the Limit property.
+            // these codes stores the name and description in private fied and set limit property.
+            this.name = name; 
+            this.description = description; 
+            Limit = limit; 
 
         }
-
-        public string GetName()
+        
+        /// <summary>
+        /// This returns name of the rule.
+        /// </summary>
+      
+        public string GetName() 
         {
-            return name; // Gives back the privaet name field.
+            return name; 
         }
 
+        /// <summary>
+        /// This will give back a short description of what the rule checked.
+        /// </summary>
+    
         public string GetDescription()
         {
-            return description; // Gives back the privaet description field.
+            return description; 
         }
+        /// <summary>
+        /// This methods purpose is to check the login attempts and return alerts.
+        /// </summary>
+       
 
         public abstract List<SecurityAlerts> Evaluate(List<LoginAttempts> attempts); // As there is no body here each child cklass ovverride it with its own check.
 
+        /// <summary>
+        /// This method puts the login attempts into groups , one list per user.
+        /// </summary>
+       
         public static Dictionary<string, List<LoginAttempts>> GroupByUsername(List<LoginAttempts> attempts) // This code sorts attempts into a list per user with static. 
         {
             Dictionary<string, List<LoginAttempts>> groups = new Dictionary<string, List<LoginAttempts>>();
 
-            foreach (LoginAttempts attempt in attempts) // Goes through every login attempt.
+            foreach (LoginAttempts attempt in attempts)
             {
-                string key = attempt.Username.ToLower(); // Used lowercase for username so each username counts as same with same name.
+                string key = attempt.Username.ToLower(); // Used lowecase if "bob is written as "Bob" or "BOB" it wil still be counted.
 
                 if (!groups.ContainsKey(key)) // This code checks if the user has appeared for the first time.
                 {
@@ -57,7 +84,7 @@ namespace AP_2026_27
 
             }
 
-            return groups; // Returns finished dictionary of grouped attempts.
+            return groups; 
         }
     }
 }
