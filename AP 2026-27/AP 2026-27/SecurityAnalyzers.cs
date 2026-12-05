@@ -6,26 +6,34 @@ using System.Threading.Tasks;
 
 namespace AP_2026_27
 {
+    /// <summary>
+    /// This class will run all the security rules on the login data and collects every alert the rules find.
+    /// </summary>
     public class SecurityAnalyzers
     {
-        private List<ISecurityRules> rules = new List<ISecurityRules>(); // This code stores all rules includes interface types that lets hold the rule.
+        private List<ISecurityRules> rules = new List<ISecurityRules>(); 
 
         public SecurityAnalyzers() // This code runs when new SecurityAnalyzer object is created.
         {
-            //Adds rules that looks for repeated failures, success after failures and high volums of attempts.
+        
             rules.Add(CreateRule("RepeatedFailures"));
             rules.Add(CreateRule("SuccessAfterFailures"));
             rules.Add(CreateRule("HighVolumeIp"));
         }
 
-        public List<ISecurityRules> Rules // Thus code lets otehr class see the rules and gives back the list of rules.
+        public List<ISecurityRules> Rules // This code lets other class see the rules and gives back the list of rules.
         {
             get { return rules; }
         }
 
-        public static ISecurityRules CreateRule(string ruleType) // This method make a ruke when a rule name is given and check which rule it is.
+        /// <summary>
+        /// This is factory pattern ( CreateRule) that will make each rule and write each alert to the log file.
+        /// It will throw aan error for an unknown rule name using exception handling.
+        /// </summary>
+      
+        public static ISecurityRules CreateRule(string ruleType) 
         {
-            // This code makes a ruke when login failes or success , IP tries to log in more than 10 times and shows tells when the rule name is wrong with error.
+            
             switch (ruleType)
             {
                 case "RepeatedFailures":
@@ -41,19 +49,23 @@ namespace AP_2026_27
                     throw new ArgumentException("Unknown rule type: + ruleType);");
             }
         }
+        /// <summary>
+        /// This code will run every rule on the login attempts and will return all the alerts in a list.
+        /// </summary>
+       
 
-        public List<SecurityAlerts> Analyse(List<LoginAttempts> attempts)// This method checks all the login attempts and gives back the alerts.
+        public List<SecurityAlerts> Analyse(List<LoginAttempts> attempts)
         {
-            List<SecurityAlerts> allAlerts = new List<SecurityAlerts>(); // This code will hold every alert we find during login attempt, if there is none, it will give an emoty list back.
+            List<SecurityAlerts> allAlerts = new List<SecurityAlerts>();
 
             if (attempts == null || attempts.Count == 0)
             {
                 return allAlerts;
             }
 
-            foreach (ISecurityRules rule in rules) // This code checks each rule one by one.
+            foreach (ISecurityRules rule in rules) 
             {
-                List<SecurityAlerts> found = rule.Evaluate(attempts);// In thus code, the current rule cchecks the data on its own.
+                List<SecurityAlerts> found = rule.Evaluate(attempts);
 
                 foreach (SecurityAlerts alert in found) // Thus code goes through each alert find by rule which later on get added in the main list and gets written in log file.
                 {
@@ -63,7 +75,7 @@ namespace AP_2026_27
                 }
             }
 
-            return allAlerts;// returns all the alerts that are found.
+            return allAlerts;
 
         }
     }
