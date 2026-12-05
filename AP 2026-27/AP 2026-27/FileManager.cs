@@ -9,20 +9,29 @@ using System.Text.Json;
 
 namespace AP_2026_27
 {
+    /// <summary>
+    /// This class will load the login data from the JSON file and checks each record before it is used.
+    /// Any kind of bad records such as missing data, wrong IP or unknown results are skipped which gives a 
+    /// message that gets added in the warnings list for the user to see what is skipped.
+    /// </summary>
     public class FileManager
     {
-        public List<string> Warnings { get; private set; } // This code will make list of messages about the bad records(missng username, wrong date , wrong IP....) that were skipped
+        public List<string> Warnings { get; private set; } 
 
         public FileManager() // This code start with an empty warnings list so it is ready to use.
         {
             Warnings = new List<string>();
         }
-
-        public List<T> LoadFromJson<T>(string fileName) // this code have Generic method which can load any kind of list from JSON file as well as login attempts.
+        
+        /// <summary>
+        /// This is a generic method that reads a JSON file and turns it into a list of any type of object.
+        /// </summary>
+  
+        public List<T> LoadFromJson<T>(string fileName) 
         {
-            string json = File.ReadAllText(fileName); // reads text in file
+            string json = File.ReadAllText(fileName); 
 
-            List<T> items = JsonSerializer.Deserialize<List<T>>(json); // this changes JSON file text into list of object that the program can use.
+            List<T> items = JsonSerializer.Deserialize<List<T>>(json); 
 
             if (items == null) 
             {
@@ -33,55 +42,63 @@ namespace AP_2026_27
 
         }
         
-        public List<LoginAttempts> LoadLoginAttempts(string fileName) // this code will load the login attempt and gives back the good ones only.
+        /// <summary>
+        /// This code loads the login attempts and keeps only those ones that pass the checks.
+        /// </summary>
+        
+        public List<LoginAttempts> LoadLoginAttempts(string fileName) 
         {
             Warnings.Clear(); // will remove the old warnings to see warnings for this file only.
 
-            List<LoginAttempts> records = LoadFromJson<LoginAttempts>(fileName); // reads records from file
-            List<LoginAttempts> validAttempts = new List<LoginAttempts>(); // this will keep the valid attempts record in file.
+            List<LoginAttempts> records = LoadFromJson<LoginAttempts>(fileName); 
+            List<LoginAttempts> validAttempts = new List<LoginAttempts>(); 
 
             for (int i = 0; i < records.Count; i++) // goes through record one by one. 
             {
                 string problem = CheckAttempt(records[i]);
 
-               if (problem == "") // gives empty answer.
+               if (problem == "") 
                {
                    validAttempts.Add(records[i]);
                 }
-               else // when finds problem saves it in warning.
+               else 
                {
                     Warnings.Add("Record " + (i + 1) + " skipped: " + problem);
                }
 
             }
 
-            return validAttempts; // sends bcak the valid records.
+            return validAttempts;
         }
 
-        public static string CheckAttempt(LoginAttempts attempt) // checks one record at time to confirm if the details are correct.
+        /// <summary>
+        /// This checks a record for missing or wrong data.It will retunr an empty message if the record is fine.
+        /// </summary>
+        
+        public static string CheckAttempt(LoginAttempts attempt) 
         {
-            if (attempt == null) // checks if the record is empty.
+            if (attempt == null) 
             {
                 return "the record is empty.";
             }
 
-            if (attempt.Username == null || attempt.Username.Trim() == "") // chceks username
+            if (attempt.Username == null || attempt.Username.Trim() == "") 
             {
                 return "username is missing.";
             }
 
-            if (attempt.DateTime == null || attempt.DateTime.Trim() == "") // cheacks date and time
+            if (attempt.DateTime == null || attempt.DateTime.Trim() == "") 
             {
                 return "DateTime is missing";
             }
 
             DateTime time;
-            if (!DateTime.TryParse(attempt.DateTime, out time)) // cheacks if theh date time is real if not then false.
+            if (!DateTime.TryParse(attempt.DateTime, out time)) 
             {
                 return "timestamp '" + attempt.DateTime + " ' is not valid date/time. ";
             }
 
-            if (attempt.IpAddress == null || attempt.IpAddress.Trim() == "") // checks IP.
+            if (attempt.IpAddress == null || attempt.IpAddress.Trim() == "") 
             {
                 return "IP address is missing.";
             }
@@ -105,7 +122,11 @@ namespace AP_2026_27
             return "";
         }
 
-        public static bool IsValidIpAddress(string ipAddress) // checak for an IP Address
+        /// <summary>
+        /// Checks if the IPaddress has 4 parts of its number (for ex :192.168.1.10) and that each IP address is between 0 - 25.
+        /// </summary>
+    
+        public static bool IsValidIpAddress(string ipAddress) 
         {
             if (ipAddress == null || ipAddress.Trim() == "")
             {
@@ -119,7 +140,7 @@ namespace AP_2026_27
                 return false;
             }
 
-            foreach (string part in parts)// Checks each part one by one.makes sure each part must be 1 to 3 characters long.
+            foreach (string part in parts)// Checks each part one by one makes sure each part must be 1 to 3 characters long.
             {
                 if (part.Length == 0 || part.Length > 3)
                 {
@@ -135,7 +156,7 @@ namespace AP_2026_27
                     }
                 }
 
-                int value = int.Parse(part); // change thext into number and check if it is more than 255.
+                int value = int.Parse(part); // change text into number and check if it is more than 255.
                 if (value > 255)
                 {
                     return false;
