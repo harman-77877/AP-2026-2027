@@ -9,12 +9,16 @@ using System.Data;
 
 namespace AP_2026_27
 {
-    public class LoginManager // this class will connect the user(menu) to all the other classes.
+    /// <summary>
+    /// This class runs the main menu and connects all the other calsses together.
+    /// The menu could be used to load data, view , search or sort attempts and see the security report by the user.
+    /// Used logger singleton to record eveything the user does.
+    /// used encapsulation
+    /// </summary>
+    public class LoginManager 
     {
         private const string DefaultFileName = "login_data.json"; 
 
-        //ENCAPSULATION : used private fields, so only this class will change them.
-        //These codes will use JSON files,runs security rules,have singleton (one shared logger),login data loaded from file,checaks alerts from last analysis.
         private FileManager fileManager = new FileManager();
         private SecurityAnalyzers analyzer = new SecurityAnalyzers();
         private Logger logger = Logger.Instance;
@@ -26,6 +30,10 @@ namespace AP_2026_27
 
         //===================== MAIN MENU LOOP =====================//
 
+        /// <summary>
+        /// This methos will start the program and keeps howing it until the user picks exit.
+        /// </summary>
+
         public void Run() // this will start the orogram and keep showing the mneu and running showing options until the user picks 0 (Exit).
         {
             logger.Log("INFO", "Application started."); // this code records that the programa starts.
@@ -33,7 +41,7 @@ namespace AP_2026_27
 
             while (running)
             {
-                ShowMenu(); // shows menu and asks to choose from 0 -6.
+                ShowMenu(); 
                 int choice = ReadMenuChoice("Select an option (0 - 6): ", 0, 6);
 
                 try
@@ -41,35 +49,35 @@ namespace AP_2026_27
                     switch (choice)// runs the method that matches the users menu choice.
                     {
                         case 1:
-                            LoadData(); // reads JSON file.
+                            LoadData(); 
                             break;
                         case 2:
-                            Analyse(); // run the security rules.
+                            Analyse(); 
                             break;
                         case 3:
-                            Search(); // linear search by username / IP
+                            Search(); 
                             break;
                         case 4:
-                            Sort(); // bubble sort the data.
+                            Sort(); 
                             break;
                         case 5:
-                            ShowReport(); //shoes full scurity report
+                            ShowReport(); 
                             break;
                         case 6:
-                            ViewAll(); // lists every login attempt.
+                            ViewAll(); 
                             break;
                         case 0:
-                            running = false; //ends with while loop.
+                            running = false; 
                             break;
                     }
                 }
-                catch (Exception ex) // this code will stop the whole program and will shoe "ERROR" and logs it inetad.
+                catch (Exception ex) 
                 {
                     Console.WriteLine("Error: An unexpected error occured: " + ex.Message);
                     logger.Log("ERROR", "Unexpected error: " + ex.Message);
                 }
 
-                if(running) // this code will pause the program so the user can see the output before continuing the program.
+                if(running) 
                 {
                     Console.WriteLine();
                     Console.Write("Press Enter to return to the menu...");
@@ -77,14 +85,18 @@ namespace AP_2026_27
                 }
             }
 
-            // This code will runs when the loop ends. It will log the exit and tell user about log location.
+            
             logger.Log("INFO", "Application closed.");
             Console.WriteLine();
             Console.WriteLine("Goodbye! Monitoring results were saved in " + logger.LogFileName);
 
         }
+
+        /// <summary>
+        /// This code will show the menu options and a status line saying what data is loaded and whether it has been analysed.
+        /// </summary>
         
-        // This code will print the main menu and adds  a status line showing what data is loaded.
+  
         private void ShowMenu()
         {
             WriteHeader("LOGIN SECURITY MONITORING SYSTEM");
@@ -121,7 +133,11 @@ namespace AP_2026_27
         }
 
         //==================== 1. LOAD DATA ==========================//
-
+        /// <summary>
+        /// This will ask for a file name and will load the login attempts from it. Pressing enter uses login_data.json which is the json file name.
+        /// It will show how many records were loaded and lists any bad records that were skipped.
+        /// It will also catch a missing file , JSON broken file and file reading problems.
+        /// </summary>
         // This code will ask for a file name and loads the login attempts from using FileManger, and takes care of error of any kind safely.
         private void LoadData()
         {
@@ -151,14 +167,14 @@ namespace AP_2026_27
                 }
                 // this will update the new data successfully by replacing it with old data when the new file is accepted.
                 attempts = loaded;
-                alerts = new List<SecurityAlerts>(); // olsdata would not match new data
-                hasBeenAnalysed = false; // new data will get analysed again.
+                alerts = new List<SecurityAlerts>(); 
+                hasBeenAnalysed = false; 
                 loadedFileName = fileName;
 
                 Console.WriteLine("Loaded " + loaded.Count + " valid login attempt(s) from " + fileName + ".");
                 logger.Log("LOAD", "Loaded" + loaded.Count + "attempt(s) from " + fileName + ".");
 
-                if (fileManager.Warnings.Count > 0) // show and log any bad records that were skipped.
+                if (fileManager.Warnings.Count > 0)
                 {
                     Console.WriteLine("WARNING: " + fileManager.Warnings.Count + " invalid record(s) were skipped: ");
                     foreach (string warning in fileManager.Warnings)
@@ -168,17 +184,17 @@ namespace AP_2026_27
                     }
                 }
             }
-            catch (FileNotFoundException) // The catch code here will handle a different file problem with a message because of which the program does not crash because of a bad file.
+            catch (FileNotFoundException) 
             {
                 Console.WriteLine("ERROR: File not found: " + fileName);
                 logger.Log("ERROR", "File not found: " + fileName);
             }  
-            catch (JsonException ex) // This code will show the JSNON file is broken or empty.
+            catch (JsonException ex) 
             {
                 Console.WriteLine("ERROR : The file contains malformed JSON. " + ex.Message);
                 logger.Log("ERROR", "Malformed Json in " + fileName);
             }
-            catch (IOException ex) // This code will give message regarding any other problem in reading file.
+            catch (IOException ex) 
             {
                 Console.WriteLine("ERROR: The file could not be read. " + ex.Message);
                 logger.Log("ERROR", "Could not read " + fileName + ": " + ex.Message);
@@ -187,7 +203,10 @@ namespace AP_2026_27
         }
 
         //============================ 2. ANALYSE ==========================//
-        private void Analyse() // This code wil run every security rule on the loaded data( with SecurityAnalyzer) and shows a one-line summery of each alert found.
+        /// <summary>
+        /// This will run all the security rule on the loaded data and give a small message for each alert found.
+        /// </summary>
+        private void Analyse() 
         {
             if (!IsDataLoaded())
             {
@@ -201,14 +220,14 @@ namespace AP_2026_27
             alerts = analyzer.Analyse(attempts); // the analyser in this cdoe checks attempts agaimst all rules and return the alerts. 
             hasBeenAnalysed = true;
 
-            //Will show each alert found.
+            
             Console.WriteLine();
             foreach (SecurityAlerts alert in alerts)
             {
                 Console.WriteLine(" ALERT -> [" + alert.Severity + "] " + alert.RuleName + ": " + alert.Subject);
             }
 
-            //Final summary message will show through this code.
+            
             Console.WriteLine();
             if (alerts.Count == 0)
             {
@@ -225,14 +244,18 @@ namespace AP_2026_27
         }
         //====================== 3.SEARCH ====================//
 
-        private void Search() // This code will let user find all login attempts for one username or IP  address ande will show the resukts through using SearchManager.
+        /// <summary>
+        /// This will let the user search the login attempts by username or IP address and shows the results from search,
+        /// will aslo show how many were successful and failed.
+        /// </summary>
+        private void Search() 
         {
             if (!IsDataLoaded())
             {
                 return;
             }
 
-            //This code will show options for searh related to Username or IP address . If the user chooses nothing it will take the user back to menu.
+            //This code will show options for searh related to Username or IP address .
             WriteHeader("SEARCH LOGIN ATTEMPTS (linear search)");
             Console.WriteLine(" 1. Search by username");
             Console.WriteLine(" 2.Search by IP address");
@@ -245,12 +268,12 @@ namespace AP_2026_27
                 return;
             }
 
-            List<LoginAttempts> results; // this code holds the matching attempts .
+            List<LoginAttempts> results; 
             string description;
 
             if (choice == 1)
             {
-                // This code will let user search username.
+               
                 string username = ReadText("Enter the username to search for: ");
                 results = SearchManager.SearchByUsername(attempts, username);
                 description = "username '" + username + "'";
@@ -279,7 +302,7 @@ namespace AP_2026_27
                 Console.WriteLine("Found " + results.Count + " login attemot(s) for " + description + ":");
                 PrintAttempts(results);
 
-                // will show complete results of successful or failed summary.
+                
                 int failed = CountFailed(results);
                 Console.WriteLine("Successful: " + (results.Count - failed) + " Failed: " + failed);
 
@@ -287,7 +310,11 @@ namespace AP_2026_27
             logger.Log("SEARCH", "Searched by " + description + ": " + results.Count + "reaults(s).");
         }
         // ======================= 4. SORT ===================//
-        private void Sort() // This code will let the user sort the data in 3 ways and display the result . (using bubble sort in SortManager)
+
+        /// <summary>
+        /// This lets the user sort the data by username, by date , or sort  users by failed attempts.
+        /// </summary>
+        private void Sort() 
         {
             if (!IsDataLoaded())
             {
@@ -317,7 +344,7 @@ namespace AP_2026_27
             }
             else if ( choice == 2)
             {
-                // Thus code wil sort the time order by putting the oldesr attempts on first number.
+                // Thus code wil sort the time order by putting the older attempts on first number.
                 SortManager.SortByDate(copy);
                 Console.WriteLine();
                 Console.WriteLine("lOGIN attempts sorted by date/ time");
@@ -326,7 +353,7 @@ namespace AP_2026_27
             }
             else if (choice == 3)
             {
-                // Thus will checak the most failed counts of login attemots by users and put them onm first number
+                // This will checak the most failed counts of login attemots by users and put them onm first number
                 Dictionary<string, int> failedCounts = GetFailedCountsByUser();
 
                 List<string> usernames = new List<string>();
@@ -352,7 +379,11 @@ namespace AP_2026_27
         }
         //========================= 5. SECURITY REPORT ====================//
 
-        private void ShowReport() // This code will show the full security report.
+        /// <summary>
+        /// This will show the full security report that involves totals, users, IP addressesand alerts grouped 
+        /// by rule with the reason why it was flagged. 
+        /// </summary>
+        private void ShowReport() 
         {
             if (!IsDataLoaded())
             {
@@ -369,10 +400,10 @@ namespace AP_2026_27
             int failed = CountFailed(attempts);
             int uniqueUsers = GetFailedCountsByUser().Count;
 
-            List<string> uniqueIps = new List<string>(); // It will add new IO address that is not in the list and sees how mnay different IP address are there.
+            List<string> uniqueIps = new List<string>(); 
             foreach (LoginAttempts attempt in attempts)
             {
-                //Add each IP address only once.
+               
                 if (!uniqueIps.Contains(attempt.IpAddress))
                 {
                     uniqueIps.Add(attempt.IpAddress);
@@ -390,16 +421,16 @@ namespace AP_2026_27
             Console.WriteLine("  Unique IPs        :" + uniqueIps.Count);
             Console.WriteLine("  Alerts raised     :" + alerts.Count);
 
-            foreach (ISecurityRules rule in analyzer.Rules) // shows alerts and tells why it  is flagged.
+            foreach (ISecurityRules rule in analyzer.Rules) 
             {
                 Console.WriteLine();
                 Console.WriteLine("--- " + rule.GetName() + " --");
                 Console.WriteLine("  Rule: flag " + rule.GetDescription() + ".");
 
-                int shown = 0; // this code will count the alerts printed for this rule.
+                int shown = 0; 
                 foreach (SecurityAlerts alert in alerts)
                 {
-                    if (alert.RuleName == rule.GetName())// only prints the learn that belong to this rule.
+                    if (alert.RuleName == rule.GetName())
                     {
                         shown++;
                         Console.WriteLine(" " + shown + ". [" + alert.Severity + "] " + alert.Subject);
@@ -417,8 +448,11 @@ namespace AP_2026_27
         }
 
         // ========================= 6.VIEW ALL =========================//
+        /// <summary>
+        /// This code will show every login attempts loaded in the order it was loaded.
+        /// </summary>
 
-        private void ViewAll() // This code will print every loaded login attempt in its original order.
+        private void ViewAll() 
         {
             if (!IsDataLoaded())
             {
@@ -431,19 +465,24 @@ namespace AP_2026_27
 
         //================= HELPER METHODS ======================//
 
-        private int ReadMenuChoice(string prompt, int min, int max) // Used small method that will be used by bigger methods to stop writing the same code again and again.
+        /// <summary>
+        /// This method will keep asking the user for a menu number and keeps asking until they choose a number between min to max
+        /// </summary>
+       
+
+        private int ReadMenuChoice(string prompt, int min, int max) 
         {
             while (true)
             {
-                Console.Write(prompt); // this code will show thhe question to the user and read what they type.
+                Console.Write(prompt); 
                 string input = Console.ReadLine();
 
-                if (input == null) // no more input
+                if (input == null) 
                 {
                     return min;
                 }
 
-                int choice;// This code will try to turn number into text and will also check if the number is between min or max.
+                int choice;
                 if (int.TryParse(input, out choice) && choice >= min && choice <= max)
                 {
                     return choice;
@@ -452,7 +491,12 @@ namespace AP_2026_27
                 Console.WriteLine("ERROR: '" + input + "' is not valid. Please enter a number from " + min + " to " + max + "."); // this will display that the input is wrong.
             }
         }
-        private string ReadText(string prompt) // This code will ask the user to type text and keeps asking until they type something that is not blank whihc will be used for searching.
+
+        /// <summary>
+        /// This will keep asking the user to type some text and keeps asking until it is not blank.
+        /// </summary>
+        
+        private string ReadText(string prompt) 
         {
             while (true) 
             {
@@ -464,7 +508,7 @@ namespace AP_2026_27
                     return "";
                 }
 
-                if (input.Trim() != "") // This code will remove spaces from start and end.
+                if (input.Trim() != "") 
                 {
                     return input.Trim();
                 }
@@ -474,9 +518,13 @@ namespace AP_2026_27
             }
         }
 
-        private bool IsDataLoaded() // This code checks if any login data has been loaded.
+        /// <summary>
+        /// This code will check if any login data has been loaded. If not , it will show a warning and return false.
+        /// </summary>
+        /// <returns></returns>
+        private bool IsDataLoaded()
         {
-            if (attempts.Count == 0) // this wil show that there is no login date for which we have used attempts.count which tells how many login attempts are in the list.
+            if (attempts.Count == 0) 
             {
                 Console.WriteLine("WARNING : No login data is loaded. Please choose option 1 first.");
                 return false;
@@ -484,10 +532,14 @@ namespace AP_2026_27
 
             return true; 
         }
-        private int CountFailed(List<LoginAttempts> list) // This code will show how many attempts in a alist failed abd return the number.
+        /// <summary>
+        /// This code counts the number of login attempts in the list that failed.
+        /// </summary>
+        
+        private int CountFailed(List<LoginAttempts> list) 
         {
             int failed = 0; 
-            foreach (LoginAttempts attempt in list) // count starts from 0 and look at every attempt in list at one time.
+            foreach (LoginAttempts attempt in list) 
             {
                 if (!attempt.IsSuccessful())
                 {
@@ -496,26 +548,30 @@ namespace AP_2026_27
             }
             return failed;
         }
+        /// <summary>
+        /// This code makes a dictionary of each username and how many failed logins they had while trying to log in.
+        /// </summary>
+        /// <returns></returns>
 
-        private Dictionary<string, int> GetFailedCountsByUser() // This code will build a dictionary that will link each username to the number of failed logins that user had.
+        private Dictionary<string, int> GetFailedCountsByUser() 
         {
             Dictionary<string, int> failedCounts = new Dictionary<string, int>(); 
 
             foreach (LoginAttempts attempt in attempts)
             {
-                string username = attempt.Username.ToLower(); // used this code so the same user could be identifies even if it written in "HARMAN" Or "harman".
+                string username = attempt.Username.ToLower(); 
 
                 if (!failedCounts.ContainsKey(username))
                 {
                     failedCounts[username] = 0;
                 }
 
-                if (!attempt.IsSuccessful()) // This code will add 1 to user's count if the login failed.
+                if (!attempt.IsSuccessful()) 
                 {
                     failedCounts[username]++;
                 }
             }
-            return failedCounts; // returns the finished dictionary.
+            return failedCounts; 
         }
 
         private void WriteHeader(string title) // This will give the heading for the report based on.
@@ -525,16 +581,20 @@ namespace AP_2026_27
             Console.WriteLine("  " + title);
             Console.WriteLine("=========================================");
         }
+        /// <summary>
+        /// This will print a list of login attempts as a numberes table.
+        /// </summary>
+        
 
-        private void PrintAttempts(List<LoginAttempts> list) // this code prints a list of login attempts as a numbered table.
+        private void PrintAttempts(List<LoginAttempts> list) 
         {
             Console.WriteLine();
             Console.WriteLine(" No. | Date/Time | Username | IP Address | Result"); // this code prints column headings and a line under them.
             Console.WriteLine(" -----------------------------------------");
 
-            for (int i = 0; i < list.Count; i++) // prints each attempt on its own line.
+            for (int i = 0; i < list.Count; i++) 
             {
-                Console.WriteLine(" " + (i + 1) + ". " + list[i]); // Print the row number and the login attempt which get converted into text.
+                Console.WriteLine(" " + (i + 1) + ". " + list[i]); 
             }
 
             Console.WriteLine();
